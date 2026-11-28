@@ -32,10 +32,11 @@ The planned system is organized around the following functional areas:
 
 | Component | Responsibility |
 |---|---|
-| Repository Management | Initialize and manage repositories. |
+| Repository Management | Initialize and manage repositories, including each project's local user profile. |
 | File Management | Handle files tracked by the repository. |
 | Staging Area | Prepare selected changes for committing. |
-| Commit Management | Record revisions and maintain project history. |
+| Commit Management | Record revisions, maintain project history, and capture the committer profile. |
+| User Profile | Store the required name, username, and email locally for each project. |
 | Branch Management | Create and manage independent development branches. |
 | Stack | Support operations requiring last-in, first-out behavior. |
 | Queue | Support operations requiring first-in, first-out behavior. |
@@ -50,23 +51,12 @@ The planned system is organized around the following functional areas:
 
 ## Development Progress
 
-The initial planning and project organization have established the foundation for implementation.
+**Status: Initial scaffold**
 
-### Completed Foundation Work
-
-- Defined the project's scope and overall objectives.
-- Established a Git-inspired version control workflow.
-- Identified the major functional modules.
-- Designed a modular source-code organization.
-- Separated implementation files and header interfaces.
-- Established dedicated directories for documentation, testing, and repository data.
-- Prepared the project structure for incremental development.
-
-### Current Development Status
-
-**Status: Foundation and implementation preparation**
-
-The complete application is still under development. Individual components will be implemented, integrated, and tested progressively. This section will be updated as functionality becomes available.
+The project currently builds a command-line executable that supports `--help`
+and `--version`. The source and header files for the planned components are
+present as starting points; repository initialization, staging, commits,
+branches, and persistence are not implemented yet.
 
 ---
 
@@ -116,7 +106,8 @@ MiniGit/
 │   └── persistence.h
 │
 ├── tests/
-│   └── TEST_PLAN.md
+│   ├── TEST_PLAN.md
+│   └── test_cli.sh
 │
 ├── docs/
 │   ├── PROJECT_DOCUMENTATION.md
@@ -150,7 +141,7 @@ Platform-specific requirements will be documented as the implementation progress
 
 MiniGit is intended to use a Makefile-based build system.
 
-Once the application and corresponding build targets are implemented, the expected workflow will be:
+The initial scaffold can be built and tested with GNU Make:
 
 ### 1. Clone the repository
 
@@ -174,10 +165,11 @@ make
 ### 4. Run MiniGit
 
 ```bash
-./minigit
+./minigit --help
 ```
 
-**Important:** The commands above describe the intended workflow. Build and execution commands may not work until the corresponding application components and Makefile targets have been implemented.
+`./minigit --version` prints the current version. Other commands are not
+implemented yet.
 
 ---
 
@@ -185,15 +177,20 @@ make
 
 The planned MiniGit workflow follows the general principles of version control:
 
-1. **Initialize** — Create a new MiniGit repository.
-2. **Modify** — Add, edit, or remove project files.
-3. **Stage** — Select changes to include in the next revision.
-4. **Commit** — Record a snapshot of the selected changes.
-5. **Review** — Inspect previous commits and project history.
-6. **Branch** — Create separate development paths when needed.
-7. **Continue** — Make further changes and preserve new revisions.
+1. **Set profile** — Save the required name, username, and email in the
+   project's local configuration.
+2. **Initialize** — Create a MiniGit repository; initialization requires all
+   profile fields.
+3. **Modify** — Add, edit, or remove project files.
+4. **Stage** — Select changes to include in the next revision.
+5. **Commit** — Record a snapshot and the configured committer identity.
+6. **Review** — Inspect previous commits and project history.
+7. **Branch** — Create separate development paths when needed.
+8. **Continue** — Make further changes and preserve new revisions.
 
-Exact command syntax and usage examples will be added after the command-line interface is implemented.
+This workflow is planned; command syntax and repository operations will be
+added as their components are implemented. The profile is project-local, not
+inherited from machine-wide Git settings.
 
 ---
 
@@ -259,7 +256,7 @@ To maintain consistency across the codebase:
 
 ## License
 
-The project's licensing terms will be specified in the `LICENSE` file.
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
 
 ---
 
